@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Pet Overlay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <div id="ui">
+    <div id="editBanner" class="banner ui-hit hidden">
+      <span>✏️ Decorating: drag items to move, <b>scroll</b> to resize, <b>right-click</b> or ✕ to remove. Green lines are where your pet can stand.</span>
+      <button id="editDone">Done</button>
+    </div>
+    <div id="placeBanner" class="banner hidden"><span>Click anywhere to drop it · <b>Esc</b> to cancel</span></div>
+
+    <div id="panel" class="ui-hit hidden">
+      <header>
+        <span id="petTitle">Mochi</span>
+        <button id="closePanel" title="Close">✕</button>
+      </header>
+      <nav class="tabs">
+        <button data-tab="care" class="active">🍽️ Care</button>
+        <button data-tab="toys">🧶 Toys</button>
+        <button data-tab="room">🏠 Room</button>
+        <button data-tab="pet">🐱 Pet</button>
+      </nav>
+
+      <section data-tab="care">
+        <div class="stat"><span>Fullness</span><div class="bar"><i id="barHunger"></i></div></div>
+        <div class="stat"><span>Happiness</span><div class="bar"><i id="barHappy"></i></div></div>
+        <div class="stat"><span>Energy</span><div class="bar"><i id="barEnergy"></i></div></div>
+        <h4>Feed</h4>
+        <div class="grid" id="foodGrid"></div>
+        <p class="hint">Pick a food, then click anywhere to drop it. Your pet will run to eat it.<br>
+          <b>Stroke</b> your pet with the mouse to pet it · <b>click</b> to say hi · <b>drag</b> to pick it up.</p>
+      </section>
+
+      <section data-tab="toys" class="hidden">
+        <div class="grid" id="toyGrid"></div>
+        <p class="hint">Pick a toy, then click to drop it. Drag and throw toys and your pet will chase them!</p>
+        <button id="clearToys" class="wide">Put all toys away</button>
+      </section>
+
+      <section data-tab="room" class="hidden">
+        <h4>Scenes</h4>
+        <div class="grid" id="sceneGrid"></div>
+        <button id="resetScene" class="wide subtle">↺ Reset this scene</button>
+        <h4>Decorate</h4>
+        <button id="editToggle" class="wide">✏️ Move / resize / remove items</button>
+        <div class="grid" id="itemGrid"></div>
+        <button id="addImage" class="wide">🖼️ Add your own picture…</button>
+        <label class="check"><input type="checkbox" id="imgWalkable" checked> Pet can stand on top of my pictures</label>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <p class="hint">Add shelves, cat trees and windows and your pet climbs up the screen to explore them.</p>
+      </section>
+
+      <section data-tab="pet" class="hidden">
+        <label class="field">Name <input id="nameInput" maxlength="20" spellcheck="false"></label>
+        <h4>Fur</h4>
+        <div class="swatches" id="colorGrid"></div>
+        <label class="field">Size <input type="range" id="sizeInput" min="0.6" max="1.8" step="0.05"></label>
+        <h4>App</h4>
+        <div class="row">
+          <button id="hideBtn">Hide <small>(Ctrl+Shift+H)</small></button>
+          <button id="quitBtn">Quit</button>
+        </div>
+        <p class="hint">Open this menu anytime with <b>Ctrl+Shift+P</b> or the tray icon.</p>
+      </section>
+    </div>
+
+    <button id="pawBtn" class="ui-hit" title="Pet menu (Ctrl+Shift+P)">🐾</button>
+  </div>
+
+  <script src="js/draw.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

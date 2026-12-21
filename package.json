@@ -1,0 +1,58 @@
+{
+  "name": "pet-overlay",
+  "productName": "Pet Overlay",
+  "version": "1.0.0",
+  "description": "A cute desktop pet that lives on your screen",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.js",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "release": "node scripts/release.js"
+  },
+  "build": {
+    "appId": "com.petoverlay.app",
+    "productName": "Pet Overlay",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "artifactName": "PetOverlay-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "keceumut",
+        "repo": "pet-overlay",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "author": "keceumut",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keceumut/pet-overlay.git"
+  }
+}
